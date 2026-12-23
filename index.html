@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramaya World School Student Registration Portal</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 w-full max-w-sm px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="bg-blue-950 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-800/80 border border-blue-700 flex items-center justify-center shrink-0">
+                <!-- Inline SVG School Crest -->
+                <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg sm:text-2xl font-bold tracking-tight">Ramaya World School</h1>
+                <p class="text-xs sm:text-sm text-blue-200">Student Registration Portal</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+
+            <!-- Main Tabs (Hidden while viewing logged-in Student Profile) -->
+            <div id="tabs-bar" class="grid grid-cols-2 bg-slate-50 border-b border-slate-200 p-1.5 gap-1.5">
+                <button
+                    type="button"
+                    id="tab-register"
+                    class="py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-blue-900 text-white shadow-sm"
+                    aria-selected="true"
+                >
+                    Student Registration
+                </button>
+                <button
+                    type="button"
+                    id="tab-login"
+                    class="py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-200/70"
+                    aria-selected="false"
+                >
+                    Student Login
+                </button>
+            </div>
+
+            <!-- TAB 1: Student Registration Form -->
+            <section id="panel-register" class="p-6 sm:p-8 fade-in">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-slate-900">Create Student Account</h2>
+                    <p class="text-sm text-slate-500 mt-1">Fill in the student details below to register with Ramaya World School.</p>
+                </div>
+
+                <div id="register-alert" class="hidden mb-5 p-4 rounded-xl text-sm font-medium border"></div>
+
+                <form id="register-form" class="space-y-5" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label for="reg-full-name" class="block text-sm font-medium text-slate-700 mb-1.5">Full Name <span class="text-rose-600">*</span></label>
+                            <input
+                                type="text"
+                                id="reg-full-name"
+                                name="fullName"
+                                required
+                                placeholder="Enter student's full name"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="reg-dob" class="block text-sm font-medium text-slate-700 mb-1.5">Date of Birth <span class="text-rose-600">*</span></label>
+                            <input
+                                type="date"
+                                id="reg-dob"
+                                name="dob"
+                                required
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="reg-gender" class="block text-sm font-medium text-slate-700 mb-1.5">Gender <span class="text-rose-600">*</span></label>
+                            <select
+                                id="reg-gender"
+                                name="gender"
+                                required
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="reg-grade" class="block text-sm font-medium text-slate-700 mb-1.5">Class / Grade <span class="text-rose-600">*</span></label>
+                            <select
+                                id="reg-grade"
+                                name="grade"
+                                required
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                                <option value="" disabled selected>Select Class (1-12)</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="reg-parent-name" class="block text-sm font-medium text-slate-700 mb-1.5">Parent / Guardian Name <span class="text-rose-600">*</span></label>
+                            <input
+                                type="text"
+                                id="reg-parent-name"
+                                name="parentName"
+                                required
+                                placeholder="Enter parent or guardian name"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="reg-phone" class="block text-sm font-medium text-slate-700 mb-1.5">Mobile Number <span class="text-rose-600">*</span></label>
+                            <input
+                                type="tel"
+                                id="reg-phone"
+                                name="phone"
+                                required
+                                placeholder="e.g., +91 98765 43210"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="reg-interests" class="block text-sm font-medium text-slate-700 mb-1.5">Interests / Hobbies <span class="text-rose-600">*</span></label>
+                            <input
+                                type="text"
+                                id="reg-interests"
+                                name="interests"
+                                required
+                                placeholder="e.g., Cricket, Painting, Coding, Chess"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="reg-email" class="block text-sm font-medium text-slate-700 mb-1.5">E-mail <span class="text-rose-600">*</span></label>
+                            <input
+                                type="email"
+                                id="reg-email"
+                                name="email"
+                                required
+                                placeholder="student@example.com"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="reg-password" class="block text-sm font-medium text-slate-700 mb-1.5">Password <span class="text-rose-600">*</span></label>
+                            <input
+                                type="password"
+                                id="reg-password"
+                                name="password"
+                                required
+                                minlength="4"
+                                placeholder="Create a password"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="register-submit-btn"
+                        class="w-full py-3 px-6 rounded-xl bg-blue-900 hover:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
+                    >
+                        <span id="register-spinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+                        <span id="register-btn-text">Submit Registration</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- TAB 2: Student Login Form -->
+            <section id="panel-login" class="hidden p-6 sm:p-8 fade-in">
+                <div class="max-w-md mx-auto">
+                    <div class="mb-6 text-center">
+                        <h2 class="text-xl font-bold text-slate-900">Student Login</h2>
+                        <p class="text-sm text-slate-500 mt-1">Sign in with your registered e-mail and password to view your profile.</p>
+                    </div>
+
+                    <div id="login-alert" class="hidden mb-5 p-4 rounded-xl text-sm font-medium border"></div>
+
+                    <form id="login-form" class="space-y-4" novalidate>
+                        <div>
+                            <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1.5">E-mail <span class="text-rose-600">*</span></label>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                required
+                                placeholder="student@example.com"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1.5">Password <span class="text-rose-600">*</span></label>
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                required
+                                placeholder="Enter your password"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            >
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="login-submit-btn"
+                            class="w-full py-3 px-6 rounded-xl bg-blue-900 hover:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
+                        >
+                            <span id="login-spinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+                            <span id="login-btn-text">Log In</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Logged-in Student Profile Card -->
+            <section id="panel-profile" class="hidden fade-in">
+                <div class="bg-blue-950 text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-blue-300 font-semibold">Student Profile</p>
+                        <h2 id="profile-full-name" class="text-2xl font-bold mt-1">-</h2>
+                        <p id="profile-email-sub" class="text-sm text-blue-200 mt-0.5">-</p>
+                    </div>
+                    <button
+                        type="button"
+                        id="logout-btn"
+                        class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors"
+                    >
+                        Logout
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">Full Name</span>
+                        <span id="profile-name-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">Date of Birth</span>
+                        <span id="profile-dob-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">Gender</span>
+                        <span id="profile-gender-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">Class / Grade</span>
+                        <span id="profile-grade-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">Parent / Guardian Name</span>
+                        <span id="profile-parent-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">Mobile Number</span>
+                        <span id="profile-phone-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">Interests / Hobbies</span>
+                        <span id="profile-interests-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-400 block">E-mail</span>
+                        <span id="profile-email-val" class="text-sm font-semibold text-slate-900 mt-1 block">-</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500">
+        &copy; <span id="year"></span> Ramaya World School. All rights reserved.
+    </footer>
+
+    <script>
+        // Configured Google Apps Script Web App URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRdC4bSL8JdBLIcDbLVzpABG-r7heh9OjssaDRHGGfUhfeH9cxi6CteE_gN1QoVVEN/exec';
+
+        // Set current footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // DOM References
+        const tabsBar = document.getElementById('tabs-bar');
+        const tabRegister = document.getElementById('tab-register');
+        const tabLogin = document.getElementById('tab-login');
+        const panelRegister = document.getElementById('panel-register');
+        const panelLogin = document.getElementById('panel-login');
+        const panelProfile = document.getElementById('panel-profile');
+
+        const registerForm = document.getElementById('register-form');
+        const loginForm = document.getElementById('login-form');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        const registerAlert = document.getElementById('register-alert');
+        const loginAlert = document.getElementById('login-alert');
+
+        /**
+         * Displays a temporary toast notification in the top-right corner.
+         */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const palette = type === 'success'
+                ? 'bg-emerald-700 text-white'
+                : type === 'error'
+                    ? 'bg-rose-700 text-white'
+                    : 'bg-slate-900 text-white';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in ${palette}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3500);
+        }
+
+        /**
+         * Shows or hides an inline alert banner inside a form panel.
+         */
+        function setAlert(el, message, type) {
+            if (!message) {
+                el.className = 'hidden mb-5 p-4 rounded-xl text-sm font-medium border';
+                el.textContent = '';
+                return;
+            }
+            const styles = type === 'success'
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                : 'bg-rose-50 text-rose-800 border-rose-200';
+            el.className = `mb-5 p-4 rounded-xl text-sm font-medium border fade-in ${styles}`;
+            el.textContent = message;
+        }
+
+        /**
+         * Switches between 'register' and 'login' tabs.
+         */
+        function setActiveTab(tab) {
+            panelProfile.classList.add('hidden');
+            tabsBar.classList.remove('hidden');
+
+            const isRegister = tab === 'register';
+            panelRegister.classList.toggle('hidden', !isRegister);
+            panelLogin.classList.toggle('hidden', isRegister);
+
+            tabRegister.setAttribute('aria-selected', String(isRegister));
+            tabLogin.setAttribute('aria-selected', String(!isRegister));
+
+            tabRegister.className = isRegister
+                ? 'py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-blue-900 text-white shadow-sm'
+                : 'py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-200/70';
+
+            tabLogin.className = !isRegister
+                ? 'py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-blue-900 text-white shadow-sm'
+                : 'py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-200/70';
+        }
+
+        tabRegister.addEventListener('click', () => setActiveTab('register'));
+        tabLogin.addEventListener('click', () => setActiveTab('login'));
+
+        /**
+         * Toggles loading state on submit buttons.
+         */
+        function setLoading(btnId, spinnerId, textId, isLoading, loadingLabel, defaultLabel) {
+            const btn = document.getElementById(btnId);
+            const spinner = document.getElementById(spinnerId);
+            const text = document.getElementById(textId);
+            btn.disabled = isLoading;
+            spinner.classList.toggle('hidden', !isLoading);
+            text.textContent = isLoading ? loadingLabel : defaultLabel;
+        }
+
+        /**
+         * Sends a JSON POST request to Google Apps Script using text/plain;charset=utf-8
+         * to avoid CORS preflight issues.
+         */
+        async function postToScript(payload) {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error(`Network error (${response.status})`);
+            }
+
+            const rawText = await response.text();
+            try {
+                return JSON.parse(rawText);
+            } catch (parseErr) {
+                throw new Error('Invalid response received from server.');
+            }
+        }
+
+        /**
+         * Formats date values cleanly for display in the profile card.
+         */
+        function formatDate(value) {
+            if (!value) return '-';
+            const parsed = new Date(value);
+            if (Number.isNaN(parsed.getTime())) return String(value);
+            return parsed.toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        /**
+         * Renders the logged-in student's profile card.
+         */
+        function showStudentProfile(student) {
+            const name = student.fullName || '-';
+            const email = student.email || '-';
+
+            document.getElementById('profile-full-name').textContent = name;
+            document.getElementById('profile-email-sub').textContent = email;
+            document.getElementById('profile-name-val').textContent = name;
+            document.getElementById('profile-dob-val').textContent = formatDate(student.dob);
+            document.getElementById('profile-gender-val').textContent = student.gender || '-';
+            document.getElementById('profile-grade-val').textContent = student.grade ? `Class ${String(student.grade).replace(/^Class\s*/i, '')}` : '-';
+            document.getElementById('profile-parent-val').textContent = student.parentName || '-';
+            document.getElementById('profile-phone-val').textContent = student.phone || '-';
+            document.getElementById('profile-interests-val').textContent = student.interests || '-';
+            document.getElementById('profile-email-val').textContent = email;
+
+            tabsBar.classList.add('hidden');
+            panelRegister.classList.add('hidden');
+            panelLogin.classList.add('hidden');
+            panelProfile.classList.remove('hidden');
+        }
+
+        // Handle Student Registration
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setAlert(registerAlert, '', 'error');
+
+            const payload = {
+                action: 'register',
+                fullName: document.getElementById('reg-full-name').value.trim(),
+                dob: document.getElementById('reg-dob').value,
+                gender: document.getElementById('reg-gender').value,
+                grade: document.getElementById('reg-grade').value,
+                parentName: document.getElementById('reg-parent-name').value.trim(),
+                phone: document.getElementById('reg-phone').value.trim(),
+                interests: document.getElementById('reg-interests').value.trim(),
+                email: document.getElementById('reg-email').value.trim(),
+                password: document.getElementById('reg-password').value
+            };
+
+            if (!payload.fullName || !payload.dob || !payload.gender || !payload.grade ||
+                !payload.parentName || !payload.phone || !payload.interests || !payload.email || !payload.password) {
+                setAlert(registerAlert, 'Please fill in all required fields.', 'error');
+                showToast('Please complete all required fields.', 'error');
+                return;
+            }
+
+            setLoading('register-submit-btn', 'register-spinner', 'register-btn-text', true, 'Submitting...', 'Submit Registration');
+
+            try {
+                const result = await postToScript(payload);
+                if (result.status === 'success') {
+                    const msg = result.message || 'Registration successful! You can now log in.';
+                    setAlert(registerAlert, msg, 'success');
+                    showToast(msg, 'success');
+                    registerForm.reset();
+                } else {
+                    const msg = result.message || 'Registration failed. Please try again.';
+                    setAlert(registerAlert, msg, 'error');
+                    showToast(msg, 'error');
+                }
+            } catch (err) {
+                const msg = err.message || 'Unable to connect to the registration server.';
+                setAlert(registerAlert, msg, 'error');
+                showToast(msg, 'error');
+            } finally {
+                setLoading('register-submit-btn', 'register-spinner', 'register-btn-text', false, 'Submitting...', 'Submit Registration');
+            }
+        });
+
+        // Handle Student Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setAlert(loginAlert, '', 'error');
+
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                setAlert(loginAlert, 'Please enter both your e-mail and password.', 'error');
+                showToast('Enter e-mail and password.', 'error');
+                return;
+            }
+
+            setLoading('login-submit-btn', 'login-spinner', 'login-btn-text', true, 'Logging in...', 'Log In');
+
+            try {
+                const result = await postToScript({
+                    action: 'login',
+                    email,
+                    password
+                });
+
+                if (result.status === 'success' && result.student) {
+                    loginForm.reset();
+                    showToast('Welcome back!', 'success');
+                    showStudentProfile(result.student);
+                } else {
+                    const msg = result.message || 'Invalid e-mail or password.';
+                    setAlert(loginAlert, msg, 'error');
+                    showToast(msg, 'error');
+                }
+            } catch (err) {
+                const msg = err.message || 'Unable to log in right now.';
+                setAlert(loginAlert, msg, 'error');
+                showToast(msg, 'error');
+            } finally {
+                setLoading('login-submit-btn', 'login-spinner', 'login-btn-text', false, 'Logging in...', 'Log In');
+            }
+        });
+
+        // Handle Logout
+        logoutBtn.addEventListener('click', () => {
+            setAlert(loginAlert, '', 'error');
+            setActiveTab('login');
+            showToast('You have been logged out.', 'info');
+        });
+    </script>
+</body>
+</html>
